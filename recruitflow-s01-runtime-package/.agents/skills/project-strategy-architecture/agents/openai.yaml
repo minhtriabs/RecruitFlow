@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Strategy & Architecture"
+  short_description: "Product, project, and system architecture decision support"
+  default_prompt: "Use $project-strategy-architecture to analyze this product, project, or architecture decision."
+
+policy:
+  allow_implicit_invocation: false

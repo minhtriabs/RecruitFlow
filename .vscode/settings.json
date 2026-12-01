@@ -1,0 +1,5 @@
+{
+    "dataworkspace.excludedProjects": [
+        "zip_modules/recruitflow-database-projects/B-sqlserver-sqlproj/RecruitFlow.Database.sqlproj"
+    ]
+}

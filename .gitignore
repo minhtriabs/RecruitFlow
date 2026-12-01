@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+
+# Archive of ZIP files and internal conversations
+zip_modules/
+
+# Project materials (roadmaps, proposals, task assignments) — not authoritative baseline
+docs/

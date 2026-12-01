@@ -1,0 +1,53 @@
+{
+  "project": "RecruitFlow",
+  "artifact": "Database V1.0 Spec",
+  "status": {
+    "design": "approved_baseline",
+    "ddl": "authored_not_executed",
+    "seeds": "authored_not_executed",
+    "verification": "pending"
+  },
+  "postgresql": "15+",
+  "table_count": 27,
+  "domains": {
+    "Identity & Organization": [
+      "users",
+      "user_sessions",
+      "organizations",
+      "organization_memberships",
+      "invitations"
+    ],
+    "Authorization": [
+      "permissions",
+      "role_permissions"
+    ],
+    "Recruitment": [
+      "jobs",
+      "job_assignments",
+      "candidates",
+      "candidate_files",
+      "applications",
+      "pipeline_stages",
+      "application_stage_history"
+    ],
+    "Interview & Evaluation": [
+      "interviews",
+      "interview_participants",
+      "interview_feedback"
+    ],
+    "Subscription & Payment": [
+      "plans",
+      "plan_entitlements",
+      "subscriptions",
+      "subscription_entitlements",
+      "invoices",
+      "invoice_items",
+      "payment_attempts",
+      "payment_provider_events",
+      "idempotency_records"
+    ],
+    "Audit": [
+      "audit_logs"
+    ]
+  }
+}

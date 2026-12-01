@@ -1,0 +1,8 @@
+{
+  "name": "recruitment-talent-saas",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22" },
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" }
+}
