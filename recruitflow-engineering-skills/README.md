@@ -87,12 +87,14 @@ Validator kiểm tra quy ước repository và cấu trúc frontmatter Agent Ski
 
 ## Ownership / Quyền sở hữu
 
-- Project Owner: final approval of skill scope, policies, and release.
-- ChatGPT: technical guidance, design critique, and review support.
-- Claude: skill authoring/implementation only when explicitly assigned.
-- Codex: independent validation/evaluation only within an explicit task contract.
+Effective 2026-12-01 / Áp dụng từ 01/12/2026:
 
-- Project Owner: phê duyệt cuối cùng về phạm vi, policy và release của skill.
-- ChatGPT: tư vấn kỹ thuật, phản biện thiết kế và hỗ trợ review.
-- Claude: chỉ soạn thảo/triển khai skill khi được giao nhiệm vụ rõ ràng.
-- Codex: xác minh/đánh giá độc lập trong phạm vi task contract được giao.
+- Project Owner — Decision Maker: assigns tasks, gives final approval of skill scope, policies, and release, decides trade-offs, and accepts deliverables.
+- ChatGPT / Claude (chat) — Technical Lead / Mentor: architecture direction, technical guidance, decision review, and quality control.
+- Claude Code — Implementation Agent: skill authoring/implementation only when explicitly assigned, per Input Contract, Output Contract, and S04.
+- Codex — Moderator: supervises, challenges, reviews, and evaluates implementation results within an explicit task contract.
+
+- Project Owner — Decision Maker: phân công, phê duyệt cuối cùng về phạm vi, policy và release của skill, quyết định trade-off và nghiệm thu.
+- ChatGPT / Claude (chat) — Technical Lead / Mentor: định hướng kiến trúc, tư vấn kỹ thuật, đánh giá quyết định và kiểm soát chất lượng.
+- Claude Code — Implementation Agent: chỉ soạn thảo/triển khai khi được giao rõ ràng, theo Input Contract, Output Contract và S04.
+- Codex — Moderator: giám sát, phản biện, review và đánh giá kết quả triển khai trong phạm vi task contract được giao.
