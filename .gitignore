@@ -6,8 +6,12 @@ dist/
 *.log
 *.tsbuildinfo
 
-# Claude Code local settings (personal, not shared)
-.claude/settings.local.json
+# AI agent configuration (Claude Code, Codex) — local/internal use only, not pushed
+# Patterns without a leading slash also match nested copies (e.g. recruitflow-s01-runtime-package/)
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
 
 # Archive of ZIP files and internal conversations
 zip_modules/
