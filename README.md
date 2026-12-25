@@ -11,6 +11,8 @@ Người sử dụng: Owner, Admin, Recruiter, Hiring Manager, Interviewer, View
 
 Business model: Organization-based SaaS Subscription.
 
+Repository / Mã nguồn: <https://github.com/minhtriabs/RecruitFlow> (public / công khai)
+
 ## Current status / Trạng thái hiện tại
 
 Updated 2026-12-25. / Cập nhật 2026-12-25.
@@ -289,3 +291,4 @@ Candidate Portal và tài khoản tự phục vụ dành cho ứng viên nằm n
 | 2026-12-25 | Current status, How to read the documentation (R3), local requirements and running the API, role lines aligned with D7, D9, T4-2a, permission examples aligned with seed `001` (R1) / trạng thái hiện tại, cách đọc tài liệu, yêu cầu local và cách chạy API, các dòng vai trò khớp D7, D9, T4-2a, ví dụ quyền khớp seed `001` | `DRAFT` | Claude Code, at the Project Owner's request (R1, R3, 2026-12-25) / theo yêu cầu của Project Owner | Documentation only; the decisions already existed in `contracts/02` and `07`; no new decision / Chỉ sửa tài liệu; các quyết định đã có sẵn trong contract 02, 07; không có quyết định mới |
 | 2026-12-25 | Pointer to `.claude/codex-handoff/` in "How to read the documentation" (R2) / thêm chỉ dẫn tới thư mục bàn giao Codex | `DRAFT` | Claude Code | Documentation only / Chỉ sửa tài liệu |
 | 2026-12-25 | Publishing rules before the first push: `.gitignore` (root `/.postman/`, `/postman/`; OS, editor, coverage and temporary files), `.gitattributes` (`text=auto`, SQL on LF, PDF and DOCX binary) / quy tắc công khai trước lần đẩy đầu | `DRAFT` | Claude Code, at the Project Owner's request (proposals 2, 4, Q3) / theo yêu cầu của Project Owner | Emulated scan: 457 files to publish, no real secret, no personal data, nothing above 1 MB; `typecheck`, `test` 19/19, `test:api` 174 + 2 skipped, `db:test:plan` 14/14, cleanup 0. Not checked with git / Quét mô phỏng: 457 file; không bí mật, không dữ liệu cá nhân; test đạt. Chưa kiểm bằng git |
+| 2026-12-25 | Repository link added (also in `package.json` `repository`); first full push to GitHub: commits 5615e4b..dcc8ebd, 454 files, checked with `git ls-tree` (no private or removed paths) / thêm link repository; lần đẩy đầy đủ đầu tiên | `DRAFT` | Claude Code, at the Project Owner's request (git operation "đẩy source code lên github theo kế hoạch") / theo yêu cầu của Project Owner | T1-T6 accepted, T7 DRAFT; pushed with a normal push, no force / Đẩy bình thường, không force |
