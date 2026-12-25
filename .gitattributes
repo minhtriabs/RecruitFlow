@@ -1,0 +1,12 @@
+# Text files are stored with LF in the repository; git converts them on checkout as configured (proposal 4, 2026-12-25).
+# File van ban luu voi LF trong repository; git chuyen doi khi checkout theo cau hinh (de xuat 4, 2026-12-25).
+* text=auto
+
+# Migration checksums depend on file content: keep SQL files on LF everywhere.
+# Checksum migration phu thuoc noi dung file: file SQL luon dung LF.
+*.sql text eol=lf
+
+# Sample upload files of the manual checks (apps/api/tests/manual/t6-files/): never converted.
+# File mau cho kiem tra thu cong: khong bao gio chuyen doi.
+*.pdf binary
+*.docx binary

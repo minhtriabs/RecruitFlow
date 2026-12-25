@@ -11,6 +11,37 @@ Người sử dụng: Owner, Admin, Recruiter, Hiring Manager, Interviewer, View
 
 Business model: Organization-based SaaS Subscription.
 
+## Current status / Trạng thái hiện tại
+
+Updated 2026-12-25. / Cập nhật 2026-12-25.
+
+| Part / Phần | Status EN | Trạng thái VI |
+|---|---|---|
+| Database (PostgreSQL) | V1 complete: migrations `000`–`007`, 33 tables, seeds | V1 đã đủ: migration `000`–`007`, 33 bảng, seed |
+| Backend API (`apps/api`) | Tasks T1–T6 accepted by the Project Owner (frame, sign-in, organizations, members and invitations, jobs and pipeline stages, candidates and files); T7 (applications, dashboard) implemented, review in progress; T8–T11 (interviews, billing, payments) not started | T1–T6 đã nghiệm thu (khung, đăng nhập, tổ chức, thành viên và lời mời, job và pipeline, ứng viên và file); T7 (hồ sơ, dashboard) đã triển khai, đang review; T8–T11 (phỏng vấn, gói, thanh toán) chưa làm |
+| Frontend (`apps/web`) | No source code yet | Chưa có mã nguồn |
+| Contracts (`contracts/`) | FE ↔ BE ↔ DB contract, `DRAFT`, with the Project Owner's decisions per task | Contract FE ↔ BE ↔ DB, `DRAFT`, kèm quyết định của Project Owner theo từng task |
+
+## How to read the documentation / Cách đọc tài liệu
+
+**EN:**
+- Every folder has a `README.md` with a catalog of its files and a "Status log". Read it before opening the files.
+- The authoritative sources are, in order: the decisions recorded in [contracts/](contracts/README.md) (sections "Tx decisions" and [07-gaps-and-decisions.md](contracts/07-gaps-and-decisions.md)), the "Task status" table of [apps/api/README.md](apps/api/README.md), then the code.
+- Status logs are written at each step; the text at the top of a README may lag behind them. When they disagree, trust the status log and the files.
+- `DRAFT` means implemented or written but not independently verified; acceptance by the Project Owner is recorded separately.
+- Independent review of each task: handoffs to Codex and Codex reports in [.claude/codex-handoff/](.claude/codex-handoff/README.md), with their contract and specification.
+- Task plan and steps: [apps/api/WORKFLOW.md](apps/api/WORKFLOW.md). Backend rules: [apps/api/ARCHITECTURE.md](apps/api/ARCHITECTURE.md). Database: [apps/api/database/README.md](apps/api/database/README.md).
+- The sections below this one ("Quyết định nền tảng", roles) are the original baseline of 2026-11; where they differ from [contracts/02-authorization.md](contracts/02-authorization.md), the contract wins.
+
+**VI:**
+- Mỗi thư mục có `README.md` gồm danh mục file và "Nhật ký trạng thái". Đọc README trước khi mở file.
+- Nguồn chuẩn, theo thứ tự: các quyết định ghi trong `contracts/` (mục "Tx decisions" và `07-gaps-and-decisions.md`), bảng "Task status" của `apps/api/README.md`, rồi tới code.
+- Nhật ký được ghi ở từng bước; đoạn mô tả ở đầu README có thể chậm hơn. Khi lệch nhau, tin nhật ký và file thật.
+- `DRAFT` nghĩa là đã làm nhưng chưa được xác minh độc lập; việc nghiệm thu của Project Owner được ghi riêng.
+- Review độc lập từng task: handoff cho Codex và báo cáo của Codex ở `.claude/codex-handoff/`, kèm contract và đặc tả.
+- Kế hoạch và các bước của task: `apps/api/WORKFLOW.md`. Quy tắc backend: `apps/api/ARCHITECTURE.md`. Database: `apps/api/database/README.md`.
+- Các mục bên dưới ("Quyết định nền tảng", vai trò) là baseline ban đầu tháng 11/2026; chỗ nào khác `contracts/02-authorization.md` thì theo contract.
+
 ## Quyết định nền tảng
 
 - SaaS theo organization; các tổ chức được cô lập dữ liệu.
@@ -19,16 +50,16 @@ Business model: Organization-based SaaS Subscription.
 - Thanh toán thuộc organization, dùng VND; MoMo là provider ưu tiên. Webhook/IPN phải được xác minh ở backend; không kích hoạt subscription từ redirect trình duyệt.
 - Backend triển khai dạng modular monolith, chưa tách microservices.
 
-## Yêu cầu local
+## Local requirements / Yêu cầu local
 
-- Node.js 22 trở lên (máy hiện tại: v24.14.1)
-- pnpm (máy hiện tại: v11.25.0)
-- PostgreSQL (đã cài tại `C:\Program Files\PostgreSQL\18`)
-- Dependencies React/API đã được cài; `pnpm-lock.yaml` giữ phiên bản đã resolve.
+- Node.js 22 or later / trở lên; pnpm 11; PostgreSQL 15 or later / trở lên.
+- `pnpm install` at the repository root; `pnpm-lock.yaml` keeps the resolved versions. / Chạy `pnpm install` ở thư mục gốc; `pnpm-lock.yaml` giữ phiên bản đã resolve.
 
-## Dependencies đã cài
+## Running the API / Chạy API
 
-Các package React, Vite, Express, PostgreSQL client, session và Argon2id đã được cài trong workspace. Không cần chạy lại `pnpm install` trừ khi thay đổi dependencies. Môi trường hiện có Node.js, pnpm và PostgreSQL; chưa có source nên chưa có lệnh chạy ứng dụng.
+**EN:** Copy `.env.example` to `apps/api/.env` and fill in local values, then follow [apps/api/database/README.md](apps/api/database/README.md) (migrate, seed, grants). In `apps/api`: `pnpm dev` starts the API; `pnpm test` runs architecture and unit tests; `pnpm test:api` runs the integration tests on a disposable database (needs `apps/api/.env.test`, see [apps/api/tests/README.md](apps/api/tests/README.md)).
+
+**VI:** Chép `.env.example` thành `apps/api/.env` và điền giá trị local, rồi làm theo `apps/api/database/README.md` (migrate, seed, grants). Trong `apps/api`: `pnpm dev` chạy API; `pnpm test` chạy test kiến trúc và unit; `pnpm test:api` chạy test tích hợp trên database dùng một lần (cần `apps/api/.env.test`, xem `apps/api/tests/README.md`).
 
 ## Ghi chú
 
@@ -72,7 +103,7 @@ Organization Roles xác định trách nhiệm và phạm vi quyền hạn cơ b
 
 **Giới hạn:**
 
-- Không mặc định có quyền quản lý billing hoặc subscription.
+- Không bao giờ quản lý billing hoặc subscription: chỉ Owner được quản lý (quyết định 2026-12-15, T4-2a). / Never manages billing or subscriptions: only the Owner does (decision of 2026-12-15, T4-2a).
 - Không có quyền chuyển quyền sở hữu tổ chức.
 - Không được thực hiện các thao tác vượt quá permission được cấp.
 
@@ -119,7 +150,7 @@ Organization Roles xác định trách nhiệm và phạm vi quyền hạn cơ b
 - Xem lịch phỏng vấn được phân công.
 - Truy cập thông tin ứng viên cần thiết cho buổi phỏng vấn.
 - Thực hiện đánh giá ứng viên.
-- Gửi feedback và scorecard sau phỏng vấn.
+- Gửi đánh giá (feedback) sau phỏng vấn; V1 không có chấm điểm hay scorecard (D9). / Submits feedback after the interview; V1 has no scoring or scorecard (D9).
 
 **Giới hạn:**
 
@@ -139,8 +170,8 @@ Organization Roles xác định trách nhiệm và phạm vi quyền hạn cơ b
 
 **Giới hạn:**
 
-- Chỉ có quyền đọc dữ liệu.
-- Không được tạo, chỉnh sửa hoặc xóa dữ liệu.
+- Chỉ đọc dữ liệu, trừ một ngoại lệ: được gửi đánh giá cho buổi phỏng vấn mình tham gia (D7). / Read only, with one exception: may submit feedback for interviews they take part in (D7).
+- Không được tạo, chỉnh sửa hoặc xóa dữ liệu khác. / Cannot create, change or delete other data.
 - Không được thực hiện các thao tác quản trị.
 
 ### 2. Platform Role
@@ -191,10 +222,12 @@ Permission đại diện cho một hành động cụ thể trong hệ thống.
 Ví dụ:
 
 - `job.create`
-- `candidate.read`
-- `application.update_stage`
-- `interview.submit_feedback`
-- `billing.manage`
+- `candidate.view`
+- `application.move_stage`
+- `interview_feedback.submit`
+- `subscription.manage`
+
+The full list and the mapping to roles: [contracts/02-authorization.md](contracts/02-authorization.md) and seed `001`. / Danh sách đầy đủ và cách gán cho role: `contracts/02-authorization.md` và seed `001`.
 
 Role được ánh xạ tới các Permission tương ứng thông qua chính sách phân quyền của hệ thống.
 
@@ -238,7 +271,7 @@ Candidate Portal và tài khoản tự phục vụ dành cho ứng viên nằm n
 | Organization | Recruiter | Recruitment operations |
 | Organization | Hiring Manager | Hiring decisions and job-level evaluation |
 | Organization | Interviewer | Interview and candidate evaluation |
-| Organization | Viewer | Read-only access |
+| Organization | Viewer | Read access; feedback on own interviews (D7) / Chỉ đọc; đánh giá buổi mình tham gia |
 | Platform | Platform Admin | RecruitFlow platform operations |
 
 ---
@@ -247,4 +280,12 @@ Candidate Portal và tài khoản tự phục vụ dành cho ứng viên nằm n
 
 **Scope:** MVP
 
-**Note:** Danh sách role và trách nhiệm nghiệp vụ được xác định ở cấp baseline. Permission Matrix, Resource Assignment Rules và authorization policies chi tiết sẽ được đặc tả riêng trước khi triển khai M2 — Organization & Authorization.
+**Note:** Danh sách role và trách nhiệm nghiệp vụ được xác định ở cấp baseline. Permission Matrix, Resource Assignment Rules và authorization policies chi tiết đã được đặc tả trong [contracts/02-authorization.md](contracts/02-authorization.md). / The role list is the baseline; the permission matrix, resource scope and authorization rules are specified in `contracts/02-authorization.md`.
+
+## Status log / Nhật ký trạng thái
+
+| Date / Ngày | Part / Phần | `work_status` | Agent | Evidence / Bằng chứng |
+|---|---|---|---|---|
+| 2026-12-25 | Current status, How to read the documentation (R3), local requirements and running the API, role lines aligned with D7, D9, T4-2a, permission examples aligned with seed `001` (R1) / trạng thái hiện tại, cách đọc tài liệu, yêu cầu local và cách chạy API, các dòng vai trò khớp D7, D9, T4-2a, ví dụ quyền khớp seed `001` | `DRAFT` | Claude Code, at the Project Owner's request (R1, R3, 2026-12-25) / theo yêu cầu của Project Owner | Documentation only; the decisions already existed in `contracts/02` and `07`; no new decision / Chỉ sửa tài liệu; các quyết định đã có sẵn trong contract 02, 07; không có quyết định mới |
+| 2026-12-25 | Pointer to `.claude/codex-handoff/` in "How to read the documentation" (R2) / thêm chỉ dẫn tới thư mục bàn giao Codex | `DRAFT` | Claude Code | Documentation only / Chỉ sửa tài liệu |
+| 2026-12-25 | Publishing rules before the first push: `.gitignore` (root `/.postman/`, `/postman/`; OS, editor, coverage and temporary files), `.gitattributes` (`text=auto`, SQL on LF, PDF and DOCX binary) / quy tắc công khai trước lần đẩy đầu | `DRAFT` | Claude Code, at the Project Owner's request (proposals 2, 4, Q3) / theo yêu cầu của Project Owner | Emulated scan: 457 files to publish, no real secret, no personal data, nothing above 1 MB; `typecheck`, `test` 19/19, `test:api` 174 + 2 skipped, `db:test:plan` 14/14, cleanup 0. Not checked with git / Quét mô phỏng: 457 file; không bí mật, không dữ liệu cá nhân; test đạt. Chưa kiểm bằng git |

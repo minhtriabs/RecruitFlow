@@ -7,14 +7,35 @@ dist/
 *.tsbuildinfo
 
 # AI agent configuration (Claude Code, Codex) — local/internal use only, not pushed
-# Patterns without a leading slash also match nested copies (e.g. recruitflow-s01-runtime-package/)
+# Patterns without a leading slash also match nested copies in any folder
 CLAUDE.md
 AGENTS.md
-.claude/
+.claude/*
 .agents/
+# Except the handoffs to Codex and Codex reports, published as test evidence (Project Owner, 2026-12-25, D3)
+!.claude/codex-handoff/
 
 # Archive of ZIP files and internal conversations
 zip_modules/
 
 # Project materials (roadmaps, proposals, task assignments) — not authoritative baseline
 docs/
+
+# Postman local workspace at the repository root only (workspace ID, local paths); the collections in
+# apps/api/tests/manual/ and apps/api/dev-inspect/postman/ stay published (Q3, 2026-12-25). The leading "/" matters.
+/.postman/
+/postman/
+
+# OS and editor files (proposal 2, 2026-12-25)
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+
+# Test and temporary output (proposal 2, 2026-12-25)
+coverage/
+.nyc_output/
+*.tmp
+.tmp/
