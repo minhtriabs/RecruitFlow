@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2590" height="1470" viewBox="0 0 2590 1470" font-family="Segoe UI, Arial, sans-serif">
+<title>RecruitFlow V1 database overview</title><rect width="2590" height="1470" fill="#ffffff"/>
+<text x="40" y="52" font-size="32" font-weight="700" fill="#0f172a">RecruitFlow V1 database: 33 tables / Database RecruitFlow V1: 33 bảng</text>
+<text x="40" y="84" font-size="18" fill="#475569">Approved design 000–007; 006 and 007 are not applied yet. 58 foreign keys. / Thiết kế 000–007 đã duyệt; 006, 007 chưa chạy. 58 khóa ngoại.</text>
+<rect x="40" y="110" width="310" height="580" rx="14" fill="#f5f0ff" stroke="#7c3aed" stroke-opacity=".35" stroke-width="2"/>
+<text x="60" y="142" font-size="19" font-weight="700" fill="#7c3aed">Authorization / Phân quyền</text>
+<rect x="400" y="110" width="680" height="580" rx="14" fill="#eef4ff" stroke="#1d4ed8" stroke-opacity=".35" stroke-width="2"/>
+<text x="420" y="142" font-size="19" font-weight="700" fill="#1d4ed8">Identity &amp; Organization / Tài khoản và tổ chức</text>
+<rect x="1110" y="330" width="310" height="360" rx="14" fill="#f1f5f9" stroke="#475569" stroke-opacity=".35" stroke-width="2"/>
+<text x="1130" y="362" font-size="16" font-weight="700" fill="#475569">Audit &amp; technical / Nhật ký, kỹ thuật</text>
+<rect x="1490" y="110" width="1060" height="750" rx="14" fill="#fff7e8" stroke="#b45309" stroke-opacity=".35" stroke-width="2"/>
+<text x="1510" y="142" font-size="19" font-weight="700" fill="#b45309">Subscription &amp; Payment / Gói dịch vụ và thanh toán</text>
+<rect x="40" y="770" width="1380" height="520" rx="14" fill="#ecfbf4" stroke="#047857" stroke-opacity=".35" stroke-width="2"/>
+<text x="60" y="802" font-size="19" font-weight="700" fill="#047857">Recruitment / Tuyển dụng</text>
+<rect x="1490" y="960" width="1060" height="330" rx="14" fill="#fff0f6" stroke="#be185d" stroke-opacity=".35" stroke-width="2"/>
+<text x="1510" y="992" font-size="19" font-weight="700" fill="#be185d">Interview &amp; Evaluation / Phỏng vấn và đánh giá</text>
+<path d="M195 234L195 310" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/><path d="M195 295L186 310" stroke="#7c3aed" stroke-width="2.5"/><path d="M195 295L204 310" stroke="#7c3aed" stroke-width="2.5"/>
+<path d="M195 450L195 374" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/><path d="M195 389L204 374" stroke="#7c3aed" stroke-width="2.5"/><path d="M195 389L186 374" stroke="#7c3aed" stroke-width="2.5"/>
+<path d="M320 482L430 482" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/><path d="M415 482L430 473" stroke="#7c3aed" stroke-width="2.5"/><path d="M415 482L430 491" stroke="#7c3aed" stroke-width="2.5"/>
+<path d="M320 500L375 500L375 608L430 608" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/><path d="M415 608L430 599" stroke="#7c3aed" stroke-width="2.5"/><path d="M415 608L430 617" stroke="#7c3aed" stroke-width="2.5"/>
+<path d="M430 636L320 636" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/><path d="M335 636L320 645" stroke="#1d4ed8" stroke-width="2.5"/><path d="M335 636L320 627" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M800 202L680 202" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 202L680 211" stroke="#1d4ed8" stroke-width="2.5"/><path d="M695 202L680 193" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M800 202L750 202L750 342L680 342" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 342L680 351" stroke="#1d4ed8" stroke-width="2.5"/><path d="M695 342L680 333" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M800 202L750 202L750 470L680 470" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M695 470L680 479" stroke="#1d4ed8" stroke-width="2.5"/><path d="M695 470L680 461" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M800 202L750 202L750 608L680 608" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 608L680 617" stroke="#1d4ed8" stroke-width="2.5"/><path d="M695 608L680 599" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M800 572L715 572L715 496L680 496" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 496L680 505" stroke="#0f172a" stroke-width="2.5"/><path d="M695 496L680 487" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M800 572L715 572L715 636L680 636" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 636L680 645" stroke="#0f172a" stroke-width="2.5"/><path d="M695 636L680 627" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M925 540L925 444" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M925 459L934 444" stroke="#0f172a" stroke-width="2.5"/><path d="M925 459L916 444" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M1050 572L1140 572" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M1125 572L1140 563" stroke="#0f172a" stroke-width="2.5"/><path d="M1125 572L1140 581" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M925 604L925 735L555 735L555 850" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M555 835L546 850" stroke="#0f172a" stroke-width="2.5"/><path d="M555 835L564 850" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M925 604L925 850" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M925 835L916 850" stroke="#0f172a" stroke-width="2.5"/><path d="M925 835L934 850" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M925 604L925 735L1265 735L1265 850" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M1265 835L1256 850" stroke="#0f172a" stroke-width="2.5"/><path d="M1265 835L1274 850" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M925 604L925 735L1455 735L1455 572L1530 572" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><path d="M1515 572L1530 563" stroke="#0f172a" stroke-width="2.5"/><path d="M1515 572L1530 581" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M430 882L320 882" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M335 882L320 891" stroke="#047857" stroke-width="2.5"/><path d="M335 882L320 873" stroke="#047857" stroke-width="2.5"/>
+<path d="M555 914L555 1062L800 1062" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M785 1062L800 1053" stroke="#047857" stroke-width="2.5"/><path d="M785 1062L800 1071" stroke="#047857" stroke-width="2.5"/>
+<path d="M925 914L925 1030" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M925 1015L916 1030" stroke="#047857" stroke-width="2.5"/><path d="M925 1015L934 1030" stroke="#047857" stroke-width="2.5"/>
+<path d="M1140 882L1095 882L1095 1062L1050 1062" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M1065 1062L1050 1071" stroke="#047857" stroke-width="2.5"/><path d="M1065 1062L1050 1053" stroke="#047857" stroke-width="2.5"/>
+<path d="M1265 914L1265 1030" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M1265 1015L1256 1030" stroke="#047857" stroke-width="2.5"/><path d="M1265 1015L1274 1030" stroke="#047857" stroke-width="2.5"/>
+<path d="M800 882L740 882L740 1208L680 1208" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 1208L680 1217" stroke="#047857" stroke-width="2.5"/><path d="M695 1208L680 1199" stroke="#047857" stroke-width="2.5"/>
+<path d="M860 1094L860 1236L680 1236" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M695 1236L680 1245" stroke="#047857" stroke-width="2.5"/><path d="M695 1236L680 1227" stroke="#047857" stroke-width="2.5"/>
+<path d="M990 1094L990 1152L1530 1152" fill="none" stroke="#047857" stroke-width="2.5" stroke-linejoin="round"/><path d="M1515 1152L1530 1143" stroke="#047857" stroke-width="2.5"/><path d="M1515 1152L1530 1161" stroke="#047857" stroke-width="2.5"/>
+<path d="M1600 1120L1600 1070L1710 1070L1710 1120" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M1710 1105L1701 1120" stroke="#be185d" stroke-width="2.5"/><path d="M1710 1105L1719 1120" stroke="#be185d" stroke-width="2.5"/>
+<path d="M1780 1152L1900 1152" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/><path d="M1885 1152L1900 1143" stroke="#be185d" stroke-width="2.5"/><path d="M1885 1152L1900 1161" stroke="#be185d" stroke-width="2.5"/>
+<path d="M2150 1152L2270 1152" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/><path d="M2260 1144L2260 1160" stroke="#be185d" stroke-width="2.5"/>
+<path d="M2150 202L2270 202" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M2255 202L2270 193" stroke="#b45309" stroke-width="2.5"/><path d="M2255 202L2270 211" stroke="#b45309" stroke-width="2.5"/>
+<path d="M1900 202L1832 202L1832 554L1780 554" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M1795 554L1780 563" stroke="#b45309" stroke-width="2.5"/><path d="M1795 554L1780 545" stroke="#b45309" stroke-width="2.5"/>
+<path d="M2025 234L2025 355" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M2025 340L2016 355" stroke="#b45309" stroke-width="2.5"/><path d="M2025 340L2034 355" stroke="#b45309" stroke-width="2.5"/>
+<path d="M1655 604L1655 760" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M1647 750L1663 750" stroke="#b45309" stroke-width="2.5"/>
+<path d="M1780 582L1900 582" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M1885 582L1900 573" stroke="#b45309" stroke-width="2.5"/><path d="M1885 582L1900 591" stroke="#b45309" stroke-width="2.5"/>
+<path d="M1780 582L1862 582L1862 387L1900 387" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M1885 387L1900 378" stroke="#b45309" stroke-width="2.5"/><path d="M1885 387L1900 396" stroke="#b45309" stroke-width="2.5"/>
+<path d="M1780 582L1862 582L1862 792L1900 792" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M1885 792L1900 783" stroke="#b45309" stroke-width="2.5"/><path d="M1885 792L1900 801" stroke="#b45309" stroke-width="2.5"/>
+<path d="M2025 540L2025 419" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M2025 434L2034 419" stroke="#b45309" stroke-width="2.5"/><path d="M2025 434L2016 419" stroke="#b45309" stroke-width="2.5"/>
+<path d="M2150 572L2210 572L2210 472L2270 472" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M2255 472L2270 463" stroke="#b45309" stroke-width="2.5"/><path d="M2255 472L2270 481" stroke="#b45309" stroke-width="2.5"/>
+<path d="M2150 572L2210 572L2210 632L2270 632" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M2255 632L2270 623" stroke="#b45309" stroke-width="2.5"/><path d="M2255 632L2270 641" stroke="#b45309" stroke-width="2.5"/>
+<path d="M2395 664L2395 760" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/><path d="M2395 745L2386 760" stroke="#b45309" stroke-width="2.5"/><path d="M2395 745L2404 760" stroke="#b45309" stroke-width="2.5"/>
+<rect x="70" y="170" width="250" height="64" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="82" y="197" font-size="17" font-weight="700" fill="#0f172a">permissions</text>
+<text x="82" y="219" font-size="15" fill="#475569">Danh mục quyền</text>
+<rect x="70" y="310" width="250" height="64" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="82" y="337" font-size="17" font-weight="700" fill="#0f172a">role_permissions</text>
+<text x="82" y="359" font-size="15" fill="#475569">Quyền của từng role</text>
+<rect x="70" y="450" width="250" height="64" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="82" y="477" font-size="17" font-weight="700" fill="#0f172a">organization_roles</text>
+<text x="82" y="499" font-size="15" fill="#475569">Role và thứ bậc</text>
+<rect x="270" y="438" width="42" height="22" rx="11" fill="#dc2626"/><text x="291" y="454" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">007</text>
+<rect x="70" y="590" width="250" height="64" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="82" y="617" font-size="17" font-weight="700" fill="#0f172a">billing_access_grants</text>
+<text x="82" y="639" font-size="15" fill="#475569">Admin được quản lý billing</text>
+<rect x="270" y="578" width="42" height="22" rx="11" fill="#dc2626"/><text x="291" y="594" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">006</text>
+<rect x="430" y="170" width="250" height="64" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="442" y="197" font-size="17" font-weight="700" fill="#0f172a">user_sessions</text>
+<text x="442" y="219" font-size="15" fill="#475569">Phiên đăng nhập</text>
+<rect x="430" y="310" width="250" height="64" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="442" y="337" font-size="17" font-weight="700" fill="#0f172a">user_tokens</text>
+<text x="442" y="359" font-size="15" fill="#475569">Link đặt lại mật khẩu, xác minh</text>
+<rect x="630" y="298" width="42" height="22" rx="11" fill="#dc2626"/><text x="651" y="314" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">007</text>
+<rect x="430" y="450" width="250" height="64" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="442" y="477" font-size="17" font-weight="700" fill="#0f172a">invitations</text>
+<text x="442" y="499" font-size="15" fill="#475569">Lời mời tham gia</text>
+<circle cx="662" cy="497" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="662" y="502" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="430" y="590" width="250" height="64" rx="9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="442" y="617" font-size="17" font-weight="700" fill="#ffffff">organization_memberships</text>
+<text x="442" y="639" font-size="15" fill="#ffffff">Thành viên của tổ chức</text>
+<rect x="800" y="170" width="250" height="64" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="812" y="197" font-size="17" font-weight="700" fill="#0f172a">users</text>
+<text x="812" y="219" font-size="15" fill="#475569">Tài khoản người dùng</text>
+<rect x="800" y="380" width="250" height="64" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="812" y="407" font-size="17" font-weight="700" fill="#0f172a">organization_suspensions</text>
+<text x="812" y="429" font-size="15" fill="#475569">Lý do bị tạm ngưng</text>
+<rect x="1000" y="368" width="42" height="22" rx="11" fill="#dc2626"/><text x="1021" y="384" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">006</text>
+<rect x="800" y="540" width="250" height="64" rx="9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="812" y="567" font-size="17" font-weight="700" fill="#ffffff">organizations</text>
+<text x="812" y="589" font-size="15" fill="#ffffff">Tổ chức (công ty khách hàng)</text>
+<rect x="1140" y="390" width="250" height="64" rx="9" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+<text x="1152" y="417" font-size="17" font-weight="700" fill="#0f172a">idempotency_records</text>
+<text x="1152" y="439" font-size="15" fill="#475569">Chống gửi trùng yêu cầu</text>
+<rect x="1140" y="540" width="250" height="64" rx="9" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+<text x="1152" y="567" font-size="17" font-weight="700" fill="#0f172a">audit_logs</text>
+<text x="1152" y="589" font-size="15" fill="#475569">Nhật ký thao tác</text>
+<rect x="1530" y="540" width="250" height="64" rx="9" fill="#b45309" stroke="#b45309" stroke-width="2.5"/>
+<text x="1542" y="567" font-size="17" font-weight="700" fill="#ffffff">subscriptions</text>
+<text x="1542" y="589" font-size="15" fill="#ffffff">Gói đang dùng, dùng thử</text>
+<rect x="1530" y="760" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="1542" y="787" font-size="17" font-weight="700" fill="#0f172a">overdue_extensions</text>
+<text x="1542" y="809" font-size="15" fill="#475569">Ân hạn 3 ngày lần đầu</text>
+<rect x="1730" y="748" width="42" height="22" rx="11" fill="#dc2626"/><text x="1751" y="764" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">006</text>
+<rect x="1900" y="170" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="1912" y="197" font-size="17" font-weight="700" fill="#0f172a">plans</text>
+<text x="1912" y="219" font-size="15" fill="#475569">Danh mục gói</text>
+<rect x="2270" y="170" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="2282" y="197" font-size="17" font-weight="700" fill="#0f172a">plan_entitlements</text>
+<text x="2282" y="219" font-size="15" fill="#475569">Quyền lợi của gói</text>
+<rect x="1900" y="355" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="1912" y="382" font-size="17" font-weight="700" fill="#0f172a">subscription_changes</text>
+<text x="1912" y="404" font-size="15" fill="#475569">Lịch nâng, hạ, hủy gói</text>
+<rect x="2100" y="343" width="42" height="22" rx="11" fill="#dc2626"/><text x="2121" y="359" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">007</text>
+<circle cx="2132" cy="402" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="2132" y="407" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="1900" y="540" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="1912" y="567" font-size="17" font-weight="700" fill="#0f172a">invoices</text>
+<text x="1912" y="589" font-size="15" fill="#475569">Hóa đơn</text>
+<rect x="1900" y="760" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="1912" y="787" font-size="16" font-weight="700" fill="#0f172a">subscription_entitlements</text>
+<text x="1912" y="809" font-size="15" fill="#475569">Quyền lợi đã chụp lại</text>
+<rect x="2270" y="440" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="2282" y="467" font-size="17" font-weight="700" fill="#0f172a">invoice_items</text>
+<text x="2282" y="489" font-size="15" fill="#475569">Dòng chi tiết hóa đơn</text>
+<rect x="2270" y="600" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="2282" y="627" font-size="17" font-weight="700" fill="#0f172a">payment_attempts</text>
+<text x="2282" y="649" font-size="15" fill="#475569">Lần thanh toán</text>
+<rect x="2270" y="760" width="250" height="64" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="2282" y="787" font-size="17" font-weight="700" fill="#0f172a">payment_provider_events</text>
+<text x="2282" y="809" font-size="15" fill="#475569">Thông báo từ MoMo, VNPAY</text>
+<rect x="70" y="850" width="250" height="64" rx="9" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+<text x="82" y="877" font-size="17" font-weight="700" fill="#0f172a">job_assignments</text>
+<text x="82" y="899" font-size="15" fill="#475569">Người phụ trách job</text>
+<circle cx="302" cy="897" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="302" y="902" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="430" y="850" width="250" height="64" rx="9" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+<text x="442" y="877" font-size="17" font-weight="700" fill="#0f172a">jobs</text>
+<text x="442" y="899" font-size="15" fill="#475569">Tin tuyển dụng</text>
+<circle cx="662" cy="897" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="662" y="902" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="800" y="850" width="250" height="64" rx="9" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+<text x="812" y="877" font-size="17" font-weight="700" fill="#0f172a">pipeline_stages</text>
+<text x="812" y="899" font-size="15" fill="#475569">Các bước tuyển dụng</text>
+<rect x="1140" y="850" width="250" height="64" rx="9" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+<text x="1152" y="877" font-size="17" font-weight="700" fill="#0f172a">candidates</text>
+<text x="1152" y="899" font-size="15" fill="#475569">Ứng viên</text>
+<circle cx="1372" cy="897" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="1372" y="902" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="800" y="1030" width="250" height="64" rx="9" fill="#047857" stroke="#047857" stroke-width="2.5"/>
+<text x="812" y="1057" font-size="17" font-weight="700" fill="#ffffff">applications</text>
+<text x="812" y="1079" font-size="15" fill="#ffffff">Hồ sơ ứng tuyển</text>
+<circle cx="1032" cy="1077" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="1032" y="1082" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="1140" y="1030" width="250" height="64" rx="9" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+<text x="1152" y="1057" font-size="17" font-weight="700" fill="#0f172a">candidate_files</text>
+<text x="1152" y="1079" font-size="15" fill="#475569">CV và file của ứng viên</text>
+<circle cx="1372" cy="1077" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="1372" y="1082" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="430" y="1190" width="250" height="64" rx="9" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+<text x="442" y="1217" font-size="16" font-weight="700" fill="#0f172a">application_stage_history</text>
+<text x="442" y="1239" font-size="15" fill="#475569">Lịch sử chuyển bước</text>
+<circle cx="662" cy="1237" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="662" y="1242" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="1530" y="1120" width="250" height="64" rx="9" fill="#ffffff" stroke="#be185d" stroke-width="2.5"/>
+<text x="1542" y="1147" font-size="17" font-weight="700" fill="#0f172a">interviews</text>
+<text x="1542" y="1169" font-size="15" fill="#475569">Buổi phỏng vấn</text>
+<circle cx="1762" cy="1167" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="1762" y="1172" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="1900" y="1120" width="250" height="64" rx="9" fill="#ffffff" stroke="#be185d" stroke-width="2.5"/>
+<text x="1912" y="1147" font-size="17" font-weight="700" fill="#0f172a">interview_participants</text>
+<text x="1912" y="1169" font-size="15" fill="#475569">Người tham gia phỏng vấn</text>
+<circle cx="2132" cy="1167" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><text x="2132" y="1172" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<rect x="2270" y="1120" width="250" height="64" rx="9" fill="#ffffff" stroke="#be185d" stroke-width="2.5"/>
+<text x="2282" y="1147" font-size="17" font-weight="700" fill="#0f172a">interview_feedback</text>
+<text x="2282" y="1169" font-size="15" fill="#475569">Đánh giá sau phỏng vấn</text>
+<rect x="40" y="1315" width="2510" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<path d="M65 1347L145 1347" stroke="#334155" stroke-width="2.5"/><path d="M130 1347L145 1338" stroke="#334155" stroke-width="2.5"/><path d="M130 1347L145 1356" stroke="#334155" stroke-width="2.5"/>
+<text x="165" y="1353" font-size="17" fill="#0f172a">One row has many rows at the forked end / Một dòng có nhiều dòng ở đầu chẻ nhánh</text>
+<path d="M65 1382L145 1382" stroke="#334155" stroke-width="2.5"/><path d="M135 1374L135 1390" stroke="#334155" stroke-width="2.5"/>
+<text x="165" y="1388" font-size="17" fill="#0f172a">At most one row at the marked end / Tối đa một dòng ở đầu có vạch</text>
+<path d="M65 1417L145 1417" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="165" y="1423" font-size="17" fill="#0f172a">Optional link, may be empty / Liên kết có thể để trống</text>
+<circle cx="980" cy="1347" r="11" fill="#1d4ed8"/><text x="980" y="1352" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">M</text>
+<text x="1005" y="1353" font-size="17" fill="#0f172a">Also linked to organization_memberships: who created it, was assigned, or took part. Lines left out to keep the picture readable.</text>
+<text x="1005" y="1377" font-size="17" fill="#0f172a">Cũng liên kết tới organization_memberships: người tạo, người được giao hoặc tham gia. Không vẽ đường để hình dễ đọc.</text>
+<rect x="959" y="1397" width="42" height="22" rx="11" fill="#dc2626"/><text x="980" y="1413" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">006</text>
+<text x="1015" y="1415" font-size="17" fill="#0f172a">New table in 006 or 007 / Bảng mới trong 006 hoặc 007</text>
+<rect x="1760" y="1397" width="42" height="22" rx="5" fill="#334155"/>
+<text x="1815" y="1415" font-size="17" fill="#0f172a">Filled box: central table / Ô tô đậm: bảng trung tâm</text>
+</svg>

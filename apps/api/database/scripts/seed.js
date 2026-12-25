@@ -4,7 +4,10 @@ import pg from 'pg';
 import { acquireDatabaseLock, getDatabaseUrl, releaseDatabaseLock } from './database-config.js';
 
 const { Client } = pg;
-const seedPath = fileURLToPath(new URL('../seeds/001_permissions_and_role_permissions.sql', import.meta.url));
+// Global seeds, in order. 002 is a per-organization template used by the API, so it is not run here.
+const seedPaths = ['001_permissions_and_role_permissions.sql', '003_plans.sql'].map((name) =>
+  fileURLToPath(new URL(`../seeds/${name}`, import.meta.url)),
+);
 const { connectionString, databaseName } = getDatabaseUrl();
 const client = new Client({ connectionString, application_name: 'recruitflow-db-seed' });
 let connected = false;
@@ -18,23 +21,23 @@ try {
 
   const migrations = await client.query(
     'SELECT count(*)::int AS count FROM recruitflow_meta.schema_migrations WHERE name ~ $1',
-    ['^00[0-5]_'],
+    ['^00[0-7]_'],
   );
-  if (migrations.rows[0].count !== 6) {
-    throw new Error('Apply all six Database V1.0 migrations before running the global seed.');
+  if (migrations.rows[0].count !== 8) {
+    throw new Error('Apply migrations 000-007 before running the global seed.');
   }
 
-  const sql = await readFile(seedPath, 'utf8');
+  const sqls = await Promise.all(seedPaths.map((path) => readFile(path, 'utf8')));
   await client.query('BEGIN');
   try {
-    await client.query(sql);
+    for (const sql of sqls) await client.query(sql);
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
     throw new Error('Global seed failed and was rolled back.', { cause: error });
   }
 
-  console.log(`Applied repeatable global permission seed to local database ${databaseName}.`);
+  console.log(`Applied repeatable global seeds (permissions, plans) to local database ${databaseName}.`);
 } catch (error) {
   console.error(error.message);
   if (error.cause) console.error(error.cause.message);
