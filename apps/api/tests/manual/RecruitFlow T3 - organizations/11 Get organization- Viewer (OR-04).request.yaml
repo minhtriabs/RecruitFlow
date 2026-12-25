@@ -1,0 +1,14 @@
+$kind: http-request
+name: "11 Get organization: Viewer (OR-04)"
+description: organization.view is enough.
+url: "{{baseUrl}}/orgs/t3-acme"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{viewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('organization', () => pm.expect(pm.response.json().data.slug).to.eql('t3-acme'));
+    language: text/javascript
+order: 11000

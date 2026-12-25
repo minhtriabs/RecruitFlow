@@ -1,0 +1,19 @@
+$kind: http-request
+description: ""
+url: "{{orgUrl}}/ownership-transfer"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"toMembershipId": "{{adminId}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 18000

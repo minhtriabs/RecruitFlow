@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Only the changed field is audited; version 1 → 2."
+url: "{{orgUrl}}/jobs/{{newJobId}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{managerToken}}
+body:
+  type: text
+  content: '{"version": 1, "title": "T5 Senior Backend Developer"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('version 2', () => pm.expect(pm.response.json().data.version).to.eql(2));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 8000

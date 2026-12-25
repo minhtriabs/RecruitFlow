@@ -1,0 +1,20 @@
+$kind: http-request
+description: "3 of 3 open: 403, the job stays draft (T5-17)."
+url: "{{orgUrl}}/jobs/{{draftJobId}}/status"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"version": 1, "status": "open"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('ENTITLEMENT_REQUIRED', () => pm.expect(pm.response.json().error.code).to.eql('ENTITLEMENT_REQUIRED'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 11000

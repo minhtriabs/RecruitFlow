@@ -1,0 +1,20 @@
+$kind: http-request
+description: "members.max reached (T4-4)."
+url: "{{orgUrl}}/invitations"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"email": "t4.extra@example.com", "role": "viewer"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('ENTITLEMENT_REQUIRED', () => pm.expect(pm.response.json().error.code).to.eql('ENTITLEMENT_REQUIRED'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 10000

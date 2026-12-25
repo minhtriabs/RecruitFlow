@@ -1,0 +1,21 @@
+$kind: http-request
+description: "version 1 → 2; reason kept in the history."
+url: "{{orgUrl}}/applications/{{lanAppId}}/move"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 1, "toStageId": "{{screeningId}}", "reason": "CV fits"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('Screening, version 2', () => pm.expect([d.stage.name, d.version]).to.eql(['Screening', 2]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 7000

@@ -1,0 +1,18 @@
+$kind: http-request
+name: "04 Register: slug in upper case"
+description: The slug is not lower-cased for you (T3-7).
+url: "{{baseUrl}}/organizations/register"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"displayName": "T3 New", "email": "t3.x@example.com", "password": "secret6", "organizationName": "T3 New Co", "slug": "T3-Bad", "timezone": "Asia/Ho_Chi_Minh"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('field slug = INVALID', () => pm.expect(pm.response.json().error.fields['slug']).to.eql('INVALID'));
+    language: text/javascript
+order: 4000

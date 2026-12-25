@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Only source changes; version 5."
+url: "{{orgUrl}}/applications/{{lanAppId}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 4, "source": "Employee referral"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('source changed', () => pm.expect([d.source, d.version]).to.eql(['Employee referral', 5]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 18000

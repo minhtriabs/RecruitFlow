@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Interviewer has no candidate.update."
+url: "{{orgUrl}}/candidates/{{lanId}}/files"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+body:
+  type: formdata
+  content:
+    - key: file
+      type: file
+      src: "t6-files/cv-sample.pdf"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 20000

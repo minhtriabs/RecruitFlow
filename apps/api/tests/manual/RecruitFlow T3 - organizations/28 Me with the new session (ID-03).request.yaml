@@ -1,0 +1,13 @@
+$kind: http-request
+description: The new account sees its organization.
+url: "{{baseUrl}}/me"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{newToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('t3-new owner', () => { const o = pm.response.json().data.organizations.map((x) => x.slug + ':' + x.role); pm.expect(o).to.eql(['t3-new:owner']); });
+    language: text/javascript
+order: 28000

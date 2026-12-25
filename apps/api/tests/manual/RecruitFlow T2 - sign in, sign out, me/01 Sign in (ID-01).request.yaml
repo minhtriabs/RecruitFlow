@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Right email and password: 200, user, session cookie with all attributes."
+url: "{{baseUrl}}/auth/sign-in"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"{{email}}","password":"{{password}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('user returned without password', () => { const u = pm.response.json().data.user; pm.expect(u.email).to.eql(pm.environment.get('email')); pm.expect(u).to.not.have.property('passwordHash'); });
+      pm.test('cookie attributes', () => { const c = pm.response.headers.all().filter((h) => h.key.toLowerCase() === 'set-cookie').map((h) => h.value).join('; '); ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/', 'Max-Age=604800'].forEach((a) => pm.expect(c).to.include(a)); });
+
+      const setCookie = pm.response.headers.all().filter((h) => h.key.toLowerCase() === 'set-cookie').map((h) => h.value).join('; ');
+      const match = setCookie.match(/__Host-recruitflow_session=([^;]+)/);
+      pm.test('session cookie returned', () => pm.expect(match).to.not.eql(null));
+      if (match) pm.environment.set('sessionToken', match[1]);
+    language: text/javascript
+order: 2000

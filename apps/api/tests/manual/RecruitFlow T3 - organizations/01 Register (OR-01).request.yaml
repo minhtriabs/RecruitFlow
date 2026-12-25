@@ -1,0 +1,21 @@
+$kind: http-request
+description: New account, organization, Owner, 7 stages and a session. Email is trimmed and lower-cased.
+url: "{{baseUrl}}/organizations/register"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"displayName": "T3 New", "email": "  T3.New@Example.com ", "password": "secret6", "organizationName": "T3 New Co", "slug": "t3-new", "timezone": "Asia/Ho_Chi_Minh"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      pm.test('user and organization', () => { const d = pm.response.json().data; pm.expect(d.user.email).to.eql('t3.new@example.com'); pm.expect(d.organization.slug).to.eql('t3-new'); pm.expect(d.organization.status).to.eql('active'); });
+      const setCookie = pm.response.headers.all().filter((h) => h.key.toLowerCase() === 'set-cookie').map((h) => h.value).join('; ');
+      const match = setCookie.match(/__Host-recruitflow_session=([^;]+)/);
+      pm.test('session cookie returned', () => pm.expect(match).to.not.eql(null));
+      if (match) pm.environment.set('newToken', match[1]);
+    language: text/javascript
+order: 1000

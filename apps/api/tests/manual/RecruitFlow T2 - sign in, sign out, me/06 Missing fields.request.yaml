@@ -1,0 +1,18 @@
+$kind: http-request
+description: 422 with one code per field.
+url: "{{baseUrl}}/auth/sign-in"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":""}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('error.code VALIDATION_FAILED', () => pm.expect(pm.response.json().error.code).to.eql('VALIDATION_FAILED'));
+      pm.test('fields', () => pm.expect(pm.response.json().error.fields).to.eql({ email: 'REQUIRED', password: 'REQUIRED' }));
+    language: text/javascript
+order: 7000

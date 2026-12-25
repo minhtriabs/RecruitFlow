@@ -1,0 +1,15 @@
+$kind: http-request
+description: "Minh has no application to an assigned job: outside the scope, 404 (contract 02 §3)."
+url: "{{orgUrl}}/candidates/{{minhId}}"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{managerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 8000

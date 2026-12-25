@@ -1,0 +1,19 @@
+$kind: http-request
+description: "The list must hold every middle stage once."
+url: "{{orgUrl}}/pipeline-stages/order"
+method: PUT
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"stageIds": ["{{addedStageId}}"]}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 27000

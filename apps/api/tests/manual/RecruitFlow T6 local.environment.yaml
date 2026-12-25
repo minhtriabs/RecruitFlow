@@ -1,0 +1,28 @@
+name: RecruitFlow T6 local
+values:
+  - key: apiOrigin
+    value: "http://localhost:3001"
+  - key: orgUrl
+    value: "http://localhost:3001/api/v1/orgs/t6-acme"
+  - key: origin
+    value: "http://localhost:5173"
+  - key: ownerToken
+    value: "T6-owner-manual-session-token-xxxxxxxxxxxxx"
+  - key: recruiterToken
+    value: "T6-recruiter-manual-session-token-xxxxxxxxx"
+  - key: managerToken
+    value: "T6-manager-manual-session-token-xxxxxxxxxxx"
+  - key: interviewerToken
+    value: "T6-interviewer-manual-session-token-xxxxxxx"
+  - key: viewerToken
+    value: "T6-viewer-manual-session-token-xxxxxxxxxxxx"
+  - key: lanId
+    value: ''
+  - key: minhId
+    value: ''
+  - key: newCandidateId
+    value: ''
+  - key: fileId
+    value: ''
+  - key: downloadPath
+    value: ''

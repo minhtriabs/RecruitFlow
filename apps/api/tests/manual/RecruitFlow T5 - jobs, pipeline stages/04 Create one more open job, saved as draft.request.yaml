@@ -1,0 +1,22 @@
+$kind: http-request
+description: "No open slot left: 201 with JOB_SAVED_AS_DRAFT (T5-17)."
+url: "{{orgUrl}}/jobs"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"title": "T5 Sales", "employmentType": "part_time", "workplaceType": "onsite", "headcount": 1, "status": "open"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      const d = pm.response.json().data;
+      pm.test('saved as draft with a warning', () => pm.expect([d.job.status, d.warnings[0].code]).to.eql(['draft', 'JOB_SAVED_AS_DRAFT']));
+      pm.environment.set('draftJobId', d.job.id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 4000

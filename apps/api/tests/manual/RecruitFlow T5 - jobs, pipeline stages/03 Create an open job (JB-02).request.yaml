@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Uses the third and last open slot of Starter; assigns the Hiring Manager."
+url: "{{orgUrl}}/jobs"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"title": "T5 Backend Developer", "employmentType": "full_time", "workplaceType": "hybrid", "headcount": 2, "salaryMin": 20000000, "salaryMax": 35000000, "status": "open", "membershipIds": ["{{managerId}}"]}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      const d = pm.response.json().data;
+      pm.test('open, no warning', () => pm.expect([d.job.status, d.warnings.length]).to.eql(['open', 0]));
+      pm.test('assigned to the Hiring Manager', () => pm.expect(d.job.assignees.map((a) => a.membershipId)).to.eql([pm.environment.get('managerId')]));
+      pm.environment.set('newJobId', d.job.id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 3000

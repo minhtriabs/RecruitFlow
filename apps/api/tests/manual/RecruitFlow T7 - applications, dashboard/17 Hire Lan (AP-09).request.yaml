@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Hired; headcount is not checked and the job stays open (T7-2, T7-7)."
+url: "{{orgUrl}}/applications/{{lanAppId}}/hire"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"version": 3, "reason": "Offer signed"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('hired, version 4', () => pm.expect([d.status, d.stage.name, d.version]).to.eql(['hired', 'Hired', 4]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 17000

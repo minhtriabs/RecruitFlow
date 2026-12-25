@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Recruiter has no pipeline.manage."
+url: "{{orgUrl}}/pipeline-stages"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"name": "X"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 23000

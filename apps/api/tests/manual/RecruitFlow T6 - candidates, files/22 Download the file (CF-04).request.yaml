@@ -1,0 +1,20 @@
+$kind: http-request
+description: "The link of request 21, with the session. Postman shows the PDF."
+url: "{{apiOrigin}}{{downloadPath}}"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('a PDF attachment', () => {
+        pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/pdf');
+        pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment');
+      });
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 22000

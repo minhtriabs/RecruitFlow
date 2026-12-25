@@ -1,0 +1,17 @@
+$kind: http-request
+description: "The interview of a rejected application is not upcoming (T7-6)."
+url: "{{orgUrl}}/dashboard"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('no upcoming interview', () => pm.expect(d.upcomingInterviews.length).to.eql(0));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 15000

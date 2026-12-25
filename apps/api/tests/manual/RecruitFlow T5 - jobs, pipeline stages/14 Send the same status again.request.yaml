@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Same status with the current version: 200, nothing written (T5-15)."
+url: "{{orgUrl}}/jobs/{{draftJobId}}/status"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"version": 2, "status": "open"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('version still 2', () => pm.expect(pm.response.json().data.version).to.eql(2));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 14000

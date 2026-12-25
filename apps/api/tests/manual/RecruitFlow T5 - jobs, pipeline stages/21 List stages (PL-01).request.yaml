@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Seven stages; Interview is used."
+url: "{{orgUrl}}/pipeline-stages"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{viewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const s = pm.response.json().data;
+      pm.test('seven stages', () => pm.expect(s.map((x) => x.name)).to.eql(['New', 'Screening', 'Interview', 'Offer', 'Hired', 'Rejected', 'Withdrawn']));
+      pm.test('Interview is used', () => pm.expect(s[2].used).to.eql(true));
+      pm.environment.set('newStageOfOrg', s[0].id);
+      pm.environment.set('interviewStageId', s[2].id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 21000

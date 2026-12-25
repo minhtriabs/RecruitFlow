@@ -1,0 +1,21 @@
+$kind: http-request
+description: "archived → active, version 4 (T6-3)."
+url: "{{orgUrl}}/candidates/{{newCandidateId}}/restore"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 3}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('active again', () => pm.expect([d.status, d.archivedAt, d.version]).to.eql(['active', null, 4]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 15000

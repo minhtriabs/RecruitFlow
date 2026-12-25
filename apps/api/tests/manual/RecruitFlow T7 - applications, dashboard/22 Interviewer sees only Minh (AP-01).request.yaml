@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Scope: applications with an interview of the Interviewer."
+url: "{{orgUrl}}/applications"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('only Minh', () => pm.expect(d.map((a) => a.candidate.fullName)).to.eql(['T7 Minh']));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 22000

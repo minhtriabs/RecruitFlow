@@ -1,0 +1,16 @@
+$kind: http-request
+description: "Writes need the web origin: 403."
+url: "{{baseUrl}}/auth/sign-in"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"{{email}}","password":"{{password}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('error.code PERMISSION_DENIED', () => pm.expect(pm.response.json().error.code).to.eql('PERMISSION_DENIED'));
+    language: text/javascript
+order: 10000

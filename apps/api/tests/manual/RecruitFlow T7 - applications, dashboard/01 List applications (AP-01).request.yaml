@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Minh (active, next interview tomorrow) and Hoa (rejected); reads their IDs and the job."
+url: "{{orgUrl}}/applications"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('Minh and Hoa, newest first', () => pm.expect(d.map((a) => a.candidate.fullName)).to.eql(['T7 Minh', 'T7 Hoa']));
+      pm.test('Minh has a next interview', () => pm.expect(d[0].nextInterview).to.not.eql(null));
+      pm.environment.set('minhAppId', d.find((x) => x.candidate.fullName === 'T7 Minh').id);
+      pm.environment.set('hoaAppId', d.find((x) => x.candidate.fullName === 'T7 Hoa').id);
+      pm.environment.set('jobId', d[0].job.id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Same email as Lan: created anyway, Lan comes back as a possible duplicate (T6-12)."
+url: "{{orgUrl}}/candidates"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"fullName": "T6 Lan Nguyen", "email": " LAN@Example.com ", "phone": "0909 000 111", "summary": "Accountant, 5 years"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      const d = pm.response.json().data;
+      pm.test('email lower-cased, version 1', () => pm.expect([d.candidate.email, d.candidate.version]).to.eql(['lan@example.com', 1]));
+      pm.test('Lan is a possible duplicate', () => pm.expect(d.possibleDuplicates.map((c) => c.id)).to.eql([pm.environment.get('lanId')]));
+      pm.environment.set('newCandidateId', d.candidate.id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 3000

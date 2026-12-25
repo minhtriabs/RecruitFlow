@@ -1,0 +1,2 @@
+$kind: collection
+description: "Manual checks of task T7 (AP-01..AP-09, DB-01). Run db:seed, load t7-test-data.sql, select the environment \"RecruitFlow T7 local\", run in order. Run t7-cleanup.sql afterwards."

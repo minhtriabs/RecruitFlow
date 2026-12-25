@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Reverses the four middle stages."
+url: "{{orgUrl}}/pipeline-stages/order"
+method: PUT
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"stageIds": {{reversedMiddle}}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('first middle stage is the added one', () => pm.expect(pm.response.json().data[1].id).to.eql(pm.environment.get('addedStageId')));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 26000

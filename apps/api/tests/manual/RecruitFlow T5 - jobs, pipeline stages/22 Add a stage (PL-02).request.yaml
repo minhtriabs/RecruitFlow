@@ -1,0 +1,25 @@
+$kind: http-request
+description: "Placed before Hired; key phong_van_ky_thuat (T5-10)."
+url: "{{orgUrl}}/pipeline-stages"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"name": "Phỏng vấn kỹ thuật"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      const s = pm.response.json().data;
+      pm.test('before Hired', () => pm.expect(s.map((x) => x.name).slice(3, 6)).to.eql(['Offer', 'Phỏng vấn kỹ thuật', 'Hired']));
+      pm.test('positions by 10', () => pm.expect(s.map((x) => x.position)).to.eql([10, 20, 30, 40, 50, 60, 70, 80]));
+      pm.environment.set('addedStageId', s[4].id);
+      const middle = s.filter((x) => !x.locked).map((x) => x.id);
+      pm.environment.set('reversedMiddle', JSON.stringify(middle.slice().reverse()));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 22000

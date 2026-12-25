@@ -1,0 +1,19 @@
+$kind: http-request
+description: ""
+url: "{{orgUrl}}/members/{{recruiterId}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"status": "active"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 7000

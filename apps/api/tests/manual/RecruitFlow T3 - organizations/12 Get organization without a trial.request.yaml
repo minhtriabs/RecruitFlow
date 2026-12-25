@@ -1,0 +1,13 @@
+$kind: http-request
+description: "No trial or plan: zone C3 is closed (T3-5)."
+url: "{{baseUrl}}/orgs/t3-nosub"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('code SUBSCRIPTION_REQUIRED', () => pm.expect(pm.response.json().error.code).to.eql('SUBSCRIPTION_REQUIRED'));
+    language: text/javascript
+order: 12000

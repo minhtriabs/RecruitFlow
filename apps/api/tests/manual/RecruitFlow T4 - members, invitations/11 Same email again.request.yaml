@@ -1,0 +1,19 @@
+$kind: http-request
+description: ""
+url: "{{orgUrl}}/invitations"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"email": "t4.new@example.com", "role": "recruiter"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 11000

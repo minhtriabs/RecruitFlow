@@ -1,0 +1,19 @@
+$kind: http-request
+name: "03 Register: slug taken"
+description: "A new email with a taken slug: 409 DUPLICATE on slug; nothing is saved (the account t3.rollback is not created)."
+url: "{{baseUrl}}/organizations/register"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"displayName": "T3 New", "email": "t3.rollback@example.com", "password": "secret6", "organizationName": "T3 New Co", "slug": "t3-acme", "timezone": "Asia/Ho_Chi_Minh"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 409', () => pm.response.to.have.status(409));
+      pm.test('code DUPLICATE', () => pm.expect(pm.response.json().error.code).to.eql('DUPLICATE'));
+      pm.test('field slug = DUPLICATE', () => pm.expect(pm.response.json().error.fields['slug']).to.eql('DUPLICATE'));
+    language: text/javascript
+order: 3000

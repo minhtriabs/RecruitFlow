@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Interviewer has no application.move_stage."
+url: "{{orgUrl}}/applications/{{lanAppId}}/move"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+body:
+  type: text
+  content: '{"version": 3, "toStageId": "{{screeningId}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 11000

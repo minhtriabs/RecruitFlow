@@ -1,0 +1,18 @@
+$kind: http-request
+description: "Newest first: Screening → Offer, New → Screening, created in New."
+url: "{{orgUrl}}/applications/{{lanAppId}}/history"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('three rows, newest first', () => pm.expect(d.map((h) => h.toStage.name)).to.eql(['Offer', 'Screening', 'New']));
+      pm.test('reason and actor', () => pm.expect([d[1].reason, d[0].changedBy.displayName]).to.eql(['CV fits', 'T7 Manager']));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 12000

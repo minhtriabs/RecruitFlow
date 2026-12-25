@@ -1,0 +1,19 @@
+$kind: http-request
+name: "13 Update: Viewer (OR-05)"
+description: Needs organization.update.
+url: "{{baseUrl}}/orgs/t3-acme"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{viewerToken}}
+body:
+  type: text
+  content: '{"name": "Hacked"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('code PERMISSION_DENIED', () => pm.expect(pm.response.json().error.code).to.eql('PERMISSION_DENIED'));
+    language: text/javascript
+order: 13000

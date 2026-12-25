@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: "{{orgUrl}}/invitations"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{adminToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const i = pm.response.json().data.find((x) => x.email === 't4.new@example.com');
+      pm.test('pending invitation listed', () => pm.expect(i.status).to.eql('pending'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 12000

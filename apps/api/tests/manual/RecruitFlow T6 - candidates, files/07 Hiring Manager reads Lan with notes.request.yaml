@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Lan has an application to the assigned job; the Hiring Manager sees notes (T6-1)."
+url: "{{orgUrl}}/candidates/{{lanId}}"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{managerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('notes shown', () => pm.expect(d.notes).to.be.a('string'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 7000

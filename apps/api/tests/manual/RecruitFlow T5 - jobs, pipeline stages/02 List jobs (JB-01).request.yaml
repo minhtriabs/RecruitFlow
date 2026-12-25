@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Newest first (T5-4): paused job, open job B, open job A."
+url: "{{orgUrl}}/jobs"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const jobs = pm.response.json().data;
+      pm.test('three jobs, newest first', () => pm.expect(jobs.map((j) => j.title)).to.eql(['T5 Paused job', 'T5 Open job B', 'T5 Open job A']));
+      pm.test('one active application in Interview', () => pm.expect(jobs[0].activeByStage.length).to.eql(1));
+      pm.environment.set('pausedJobId', jobs[0].id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 2000

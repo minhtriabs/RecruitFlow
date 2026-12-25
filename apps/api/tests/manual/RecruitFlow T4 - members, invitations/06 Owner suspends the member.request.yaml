@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: "{{orgUrl}}/members/{{recruiterId}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"status": "suspended"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('suspended', () => pm.expect(pm.response.json().data.status).to.eql('suspended'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 6000

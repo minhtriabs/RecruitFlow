@@ -1,0 +1,19 @@
+$kind: http-request
+name: "17 Update: name"
+description: Name changes; the slug sent is ignored; the audit row lists only name (U-4).
+url: "{{baseUrl}}/orgs/t3-acme"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"name": "  T3 Acme Renamed ", "timezone": "Asia/Ho_Chi_Minh", "slug": "hack"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('renamed, slug kept', () => { const d = pm.response.json().data; pm.expect(d.name).to.eql('T3 Acme Renamed'); pm.expect(d.slug).to.eql('t3-acme'); });
+    language: text/javascript
+order: 17000

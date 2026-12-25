@@ -1,0 +1,13 @@
+$kind: http-request
+description: "401: the session was revoked."
+url: "{{baseUrl}}/me"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{sessionToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 401', () => pm.response.to.have.status(401));
+      pm.test('error.code UNAUTHENTICATED', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));
+    language: text/javascript
+order: 14000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: "A reason is required to cancel (T5-19)."
+url: "{{orgUrl}}/jobs/{{draftJobId}}/status"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"version": 2, "status": "cancelled"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('reason REQUIRED', () => pm.expect(pm.response.json().error.fields).to.eql({ reason: 'REQUIRED' }));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 15000

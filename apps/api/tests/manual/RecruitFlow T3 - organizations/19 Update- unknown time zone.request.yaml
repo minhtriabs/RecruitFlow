@@ -1,0 +1,19 @@
+$kind: http-request
+name: "19 Update: unknown time zone"
+description: ""
+url: "{{baseUrl}}/orgs/t3-acme"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"timezone": "Nowhere/City"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('field timezone = INVALID', () => pm.expect(pm.response.json().error.fields['timezone']).to.eql('INVALID'));
+    language: text/javascript
+order: 19000

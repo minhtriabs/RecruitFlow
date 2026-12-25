@@ -1,0 +1,17 @@
+$kind: http-request
+description: "JB-01 counts it again."
+url: "{{orgUrl}}/jobs?status=paused"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const job = pm.response.json().data.find((j) => j.id === pm.environment.get('pausedJobId'));
+      pm.test('one active application again', () => pm.expect(job.activeByStage[0].count).to.eql(1));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 19000

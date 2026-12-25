@@ -1,0 +1,18 @@
+$kind: http-request
+description: "Reads the membership IDs used below (MB-01)."
+url: "{{orgUrl}}/members"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const m = pm.response.json().data;
+      pm.environment.set('managerId', m.find((x) => x.role === 'hiring_manager').membershipId);
+      pm.environment.set('recruiterId', m.find((x) => x.role === 'recruiter').membershipId);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: "The job is assigned to the Hiring Manager; version 3."
+url: "{{orgUrl}}/applications/{{lanAppId}}/move"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{managerToken}}
+body:
+  type: text
+  content: '{"version": 2, "toStageId": "{{offerId}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('Offer, version 3', () => pm.expect([d.stage.name, d.version]).to.eql(['Offer', 3]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 10000

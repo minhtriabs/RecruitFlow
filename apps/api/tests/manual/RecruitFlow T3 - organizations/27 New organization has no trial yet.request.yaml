@@ -1,0 +1,13 @@
+$kind: http-request
+description: The organization of request 01 has no trial (T3-5). Run dev-trial.sql with 't3-new' to open it.
+url: "{{baseUrl}}/orgs/t3-new"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{newToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('code SUBSCRIPTION_REQUIRED', () => pm.expect(pm.response.json().error.code).to.eql('SUBSCRIPTION_REQUIRED'));
+    language: text/javascript
+order: 27000

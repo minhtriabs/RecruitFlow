@@ -1,0 +1,18 @@
+$kind: http-request
+description: The Owner of t3-acme creates another organization.
+url: "{{baseUrl}}/organizations"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"name": "T3 Second", "slug": "t3-second", "timezone": "Asia/Tokyo"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      pm.test('organization', () => { const d = pm.response.json().data; pm.expect(d.slug).to.eql('t3-second'); pm.expect(d.timezone).to.eql('Asia/Tokyo'); });
+    language: text/javascript
+order: 8000

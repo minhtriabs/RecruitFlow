@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Only the Owner appoints an Admin (T4-6)."
+url: "{{orgUrl}}/members/{{recruiterId}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{adminToken}}
+body:
+  type: text
+  content: '{"role": "admin"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 5000

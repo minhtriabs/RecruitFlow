@@ -1,0 +1,19 @@
+$kind: http-request
+description: "T7-8: Hiring Manager may reject, not withdraw."
+url: "{{orgUrl}}/applications/{{lanAppId}}/withdraw"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{managerToken}}
+body:
+  type: text
+  content: '{"version": 3}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 16000

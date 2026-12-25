@@ -1,0 +1,13 @@
+$kind: http-request
+description: Active and suspended organizations only; not terminated, not removed.
+url: "{{baseUrl}}/me"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{sessionToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('organizations', () => { const o = pm.response.json().data.organizations.map((x) => x.slug + ':' + x.status + ':' + x.role); pm.expect(o).to.include('t2-acme:active:owner'); pm.expect(o).to.include('t2-beta:suspended:recruiter'); pm.expect(o.join()).to.not.include('t2-gamma'); pm.expect(o.join()).to.not.include('t2-delta'); });
+    language: text/javascript
+order: 11000

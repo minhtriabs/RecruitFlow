@@ -1,0 +1,14 @@
+$kind: http-request
+name: "09 Organization me: Owner (OR-03)"
+description: Role, membership ID, effective permissions, organization.
+url: "{{baseUrl}}/orgs/t3-acme/me"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('owner with organization permissions', () => { const d = pm.response.json().data; pm.expect(d.role).to.eql('owner'); pm.expect(d.permissions).to.include('organization.update'); pm.expect(d.organization.slug).to.eql('t3-acme'); });
+    language: text/javascript
+order: 9000

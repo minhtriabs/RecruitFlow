@@ -1,0 +1,21 @@
+$kind: http-request
+name: "06 Register: missing and short fields"
+description: Missing name fields, wrong email, password under 6 characters.
+url: "{{baseUrl}}/organizations/register"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email": "bad", "password": "12345", "slug": "t3-x", "timezone": "UTC"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('field displayName = REQUIRED', () => pm.expect(pm.response.json().error.fields['displayName']).to.eql('REQUIRED'));
+      pm.test('field organizationName = REQUIRED', () => pm.expect(pm.response.json().error.fields['organizationName']).to.eql('REQUIRED'));
+      pm.test('field email = INVALID', () => pm.expect(pm.response.json().error.fields['email']).to.eql('INVALID'));
+      pm.test('field password = TOO_SHORT', () => pm.expect(pm.response.json().error.fields['password']).to.eql('TOO_SHORT'));
+    language: text/javascript
+order: 6000

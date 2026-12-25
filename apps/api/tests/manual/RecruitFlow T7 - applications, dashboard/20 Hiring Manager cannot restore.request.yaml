@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Only Owner, Admin, Recruiter have application.restore."
+url: "{{orgUrl}}/applications/{{minhAppId}}/restore"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{managerToken}}
+body:
+  type: text
+  content: '{"version": 2, "reason": "x"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 20000

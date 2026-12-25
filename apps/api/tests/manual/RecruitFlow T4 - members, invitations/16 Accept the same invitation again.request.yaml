@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/invitations/accept"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"token": "{{inviteToken}}", "password": "secret6"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 410', () => pm.response.to.have.status(410));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 16000

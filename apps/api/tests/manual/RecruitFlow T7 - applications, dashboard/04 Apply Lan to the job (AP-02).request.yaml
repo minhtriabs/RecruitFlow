@@ -1,0 +1,22 @@
+$kind: http-request
+description: "Starts in New; source trimmed."
+url: "{{orgUrl}}/applications"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"jobId": "{{jobId}}", "candidateId": "{{lanId}}", "source": " Referral "}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      const d = pm.response.json().data;
+      pm.test('New, version 1', () => pm.expect([d.stage.name, d.status, d.source, d.version]).to.eql(['New', 'active', 'Referral', 1]));
+      pm.environment.set('lanAppId', d.id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 4000

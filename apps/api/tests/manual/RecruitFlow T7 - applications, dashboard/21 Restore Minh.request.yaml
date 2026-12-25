@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Back to Interview; his interview counts again."
+url: "{{orgUrl}}/applications/{{minhAppId}}/restore"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 2, "reason": "Rejected by mistake"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('active in Interview, next interview back', () => pm.expect([d.stage.name, d.nextInterview !== null]).to.eql(['Interview', true]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 21000

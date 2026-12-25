@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Full list: the Recruiter replaces the Hiring Manager."
+url: "{{orgUrl}}/jobs/{{newJobId}}/assignments"
+method: PUT
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"membershipIds": ["{{recruiterId}}"]}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('only the Recruiter', () => pm.expect(pm.response.json().data.assignees.map((a) => a.membershipId)).to.eql([pm.environment.get('recruiterId')]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 20000

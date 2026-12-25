@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Active candidates only by default (T6-11); reads the IDs of Lan and Minh."
+url: "{{orgUrl}}/candidates"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('Lan and Minh, not the archived one', () => pm.expect(d.map((c) => c.fullName)).to.eql(['T6 Lan', 'T6 Minh']));
+      pm.test('Lan has her latest application', () => pm.expect(d[0].latestApplication.stage.name).to.eql('Screening'));
+      pm.environment.set('lanId', d.find((c) => c.fullName === 'T6 Lan').id);
+      pm.environment.set('minhId', d.find((c) => c.fullName === 'T6 Minh').id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

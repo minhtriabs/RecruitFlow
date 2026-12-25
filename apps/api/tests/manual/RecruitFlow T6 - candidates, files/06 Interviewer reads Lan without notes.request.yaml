@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Interviewer is in scope through the interview, but has no candidate.notes.view: no notes field (T6-1)."
+url: "{{orgUrl}}/candidates/{{lanId}}"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('no notes field', () => pm.expect(d).to.not.have.property('notes'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 6000

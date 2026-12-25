@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Right password of a suspended account: same answer."
+url: "{{baseUrl}}/auth/sign-in"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"{{suspendedEmail}}","password":"{{password}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 401', () => pm.response.to.have.status(401));
+      pm.test('error.code INVALID_CREDENTIALS', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_CREDENTIALS'));
+    language: text/javascript
+order: 5000

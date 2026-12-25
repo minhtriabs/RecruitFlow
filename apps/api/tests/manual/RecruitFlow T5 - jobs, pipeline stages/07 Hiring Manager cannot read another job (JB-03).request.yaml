@@ -1,0 +1,15 @@
+$kind: http-request
+description: "A job outside the scope is NOT_FOUND."
+url: "{{orgUrl}}/jobs/{{pausedJobId}}"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{managerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 7000

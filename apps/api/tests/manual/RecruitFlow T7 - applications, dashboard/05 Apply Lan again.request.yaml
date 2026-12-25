@@ -1,0 +1,20 @@
+$kind: http-request
+description: "One active application per candidate and job."
+url: "{{orgUrl}}/applications"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"jobId": "{{jobId}}", "candidateId": "{{lanId}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 409', () => pm.response.to.have.status(409));
+      pm.test('DUPLICATE', () => pm.expect(pm.response.json().error.code).to.eql('DUPLICATE'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 5000

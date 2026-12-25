@@ -1,0 +1,15 @@
+$kind: http-request
+description: "204; the row stays as deleted, the bytes are removed (T6-10)."
+url: "{{orgUrl}}/candidates/{{lanId}}/files/{{fileId}}"
+method: DELETE
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 204', () => pm.response.to.have.status(204));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 23000

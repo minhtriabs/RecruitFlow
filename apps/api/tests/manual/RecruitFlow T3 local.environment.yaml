@@ -1,0 +1,14 @@
+name: RecruitFlow T3 local
+values:
+  - key: baseUrl
+    value: 'http://localhost:3001/api/v1'
+  - key: origin
+    value: 'http://localhost:5173'
+  - key: ownerToken
+    value: T3-owner-manual-session-token-xxxxxxxxxxxxx
+  - key: viewerToken
+    value: T3-viewer-manual-session-token-xxxxxxxxxxxx
+  - key: outsiderToken
+    value: T3-outsider-manual-session-token-xxxxxxxxxx
+  - key: newToken
+    value: ''

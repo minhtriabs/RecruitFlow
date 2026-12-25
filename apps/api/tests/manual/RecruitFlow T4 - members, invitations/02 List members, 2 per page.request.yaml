@@ -1,0 +1,15 @@
+$kind: http-request
+description: "Cursor paging (T4-10)."
+url: "{{orgUrl}}/members?limit=2"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('two rows and a next cursor', () => { const j = pm.response.json(); pm.expect(j.data.length).to.eql(2); pm.expect(j.page.nextCursor).to.be.a('string'); });
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 2000

@@ -1,0 +1,13 @@
+$kind: http-request
+description: Everything but the notice is closed while suspended.
+url: "{{baseUrl}}/orgs/t3-beta"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+      pm.test('code ORGANIZATION_SUSPENDED', () => pm.expect(pm.response.json().error.code).to.eql('ORGANIZATION_SUSPENDED'));
+    language: text/javascript
+order: 24000

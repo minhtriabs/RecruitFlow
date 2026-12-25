@@ -1,0 +1,2 @@
+$kind: collection
+description: "Manual checks of task T4 (MB-01, MB-02, MB-04, IV-01..IV-06). Load t4-test-data.sql, select the environment \"RecruitFlow T4 local\", run in order. Before request 13, copy the token of the newest email in DEV_MAIL_DIR into the variable inviteToken. Run t4-cleanup.sql afterwards."

@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Owner has candidate.notes.view (T6-1)."
+url: "{{orgUrl}}/candidates/{{lanId}}"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('notes shown', () => pm.expect(d.notes).to.eql('Expects 25M VND; one month notice'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 5000

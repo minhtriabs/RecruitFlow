@@ -1,0 +1,2 @@
+$kind: collection
+description: Manual checks of task T2. Run in order with the "RecruitFlow T2 local" environment after loading t2-test-data.sql. See README.md in this folder.

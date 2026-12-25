@@ -1,0 +1,14 @@
+$kind: http-request
+name: "10 Organization me: Viewer"
+description: A viewer may read but not update.
+url: "{{baseUrl}}/orgs/t3-acme/me"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{viewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('viewer', () => { const d = pm.response.json().data; pm.expect(d.role).to.eql('viewer'); pm.expect(d.permissions).to.include('organization.view'); pm.expect(d.permissions).to.not.include('organization.update'); });
+    language: text/javascript
+order: 10000

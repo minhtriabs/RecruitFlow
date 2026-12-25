@@ -1,0 +1,17 @@
+$kind: http-request
+description: 400 MALFORMED_REQUEST.
+url: "{{baseUrl}}/auth/sign-in"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 400', () => pm.response.to.have.status(400));
+      pm.test('error.code MALFORMED_REQUEST', () => pm.expect(pm.response.json().error.code).to.eql('MALFORMED_REQUEST'));
+    language: text/javascript
+order: 9000

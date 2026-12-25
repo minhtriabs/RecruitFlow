@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Nothing changes: 200, version stays 2 (T7-5)."
+url: "{{orgUrl}}/applications/{{lanAppId}}/move"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 2, "toStageId": "{{screeningId}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('version still 2', () => pm.expect(d.version).to.eql(2));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 8000

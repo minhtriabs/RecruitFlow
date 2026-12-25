@@ -1,0 +1,21 @@
+$kind: http-request
+description: The email is normalized. Opens a second session (T2-3).
+url: "{{baseUrl}}/auth/sign-in"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"  T2.ALICE@Example.COM ","password":"{{password}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+
+      const setCookie = pm.response.headers.all().filter((h) => h.key.toLowerCase() === 'set-cookie').map((h) => h.value).join('; ');
+      const match = setCookie.match(/__Host-recruitflow_session=([^;]+)/);
+      pm.test('session cookie returned', () => pm.expect(match).to.not.eql(null));
+      if (match) pm.environment.set('sessionToken2', match[1]);
+    language: text/javascript
+order: 6000

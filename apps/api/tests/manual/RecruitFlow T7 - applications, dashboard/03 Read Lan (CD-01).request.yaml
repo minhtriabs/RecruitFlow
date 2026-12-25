@@ -1,0 +1,18 @@
+$kind: http-request
+description: "Lan has no application yet."
+url: "{{orgUrl}}/candidates?q=T7%20Lan"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('no application', () => pm.expect(d[0].latestApplication).to.eql(null));
+      pm.environment.set('lanId', d[0].id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 3000

@@ -1,0 +1,19 @@
+$kind: http-request
+name: "02 Register: email taken"
+description: "Same email again: 409 DUPLICATE on email."
+url: "{{baseUrl}}/organizations/register"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"displayName": "T3 New", "email": "t3.new@example.com", "password": "secret6", "organizationName": "T3 New Co", "slug": "t3-fresh", "timezone": "Asia/Ho_Chi_Minh"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 409', () => pm.response.to.have.status(409));
+      pm.test('code DUPLICATE', () => pm.expect(pm.response.json().error.code).to.eql('DUPLICATE'));
+      pm.test('field email = DUPLICATE', () => pm.expect(pm.response.json().error.fields['email']).to.eql('DUPLICATE'));
+    language: text/javascript
+order: 2000

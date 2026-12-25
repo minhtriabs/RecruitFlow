@@ -1,0 +1,2 @@
+$kind: collection
+description: "Zone D: read-only views of the development database, served by `pnpm dev:inspect` (apps/api/dev-inspect). Never deployed. Set slug and email in the environment to filter; * is a wildcard (t3-*). Empty means no filter."

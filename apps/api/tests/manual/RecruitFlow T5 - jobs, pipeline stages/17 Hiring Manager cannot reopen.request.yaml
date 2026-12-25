@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Hiring Manager has no job.reopen (T5-19b)."
+url: "{{orgUrl}}/jobs/{{pausedJobId}}/reopen"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{managerToken}}
+body:
+  type: text
+  content: '{"version": 2, "reason": "x"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 17000

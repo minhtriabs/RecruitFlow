@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Back to Offer, the stage before the rejection (T5-19)."
+url: "{{orgUrl}}/applications/{{hoaAppId}}/restore"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"version": 3, "reason": "Salary agreed after all"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('active in Offer', () => pm.expect([d.status, d.stage.name, d.version]).to.eql(['active', 'Offer', 4]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 19000

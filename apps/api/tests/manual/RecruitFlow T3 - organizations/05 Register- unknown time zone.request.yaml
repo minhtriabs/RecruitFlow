@@ -1,0 +1,18 @@
+$kind: http-request
+name: "05 Register: unknown time zone"
+description: Only PostgreSQL time zone names, exact case.
+url: "{{baseUrl}}/organizations/register"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"displayName": "T3 New", "email": "t3.x@example.com", "password": "secret6", "organizationName": "T3 New Co", "slug": "t3-x", "timezone": "asia/ho_chi_minh"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('field timezone = INVALID', () => pm.expect(pm.response.json().error.fields['timezone']).to.eql('INVALID'));
+    language: text/javascript
+order: 5000

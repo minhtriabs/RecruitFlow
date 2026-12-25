@@ -1,0 +1,2 @@
+$kind: collection
+description: Manual checks of task T3 (OR-01 to OR-06). Run in order with the "RecruitFlow T3 local" environment after loading t3-test-data.sql; run t3-cleanup.sql afterwards. See README.md in this folder.

@@ -1,0 +1,18 @@
+$kind: http-request
+description: "In scope through the interview; link valid 5 minutes (T6-6). Audit candidate_file.downloaded."
+url: "{{orgUrl}}/candidates/{{lanId}}/files/{{fileId}}/download"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('a link to CF-04', () => pm.expect(d.url).to.include('/content?expires='));
+      pm.environment.set('downloadPath', d.url);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 21000

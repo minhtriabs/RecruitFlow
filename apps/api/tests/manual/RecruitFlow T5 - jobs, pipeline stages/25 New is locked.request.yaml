@@ -1,0 +1,19 @@
+$kind: http-request
+description: "A locked stage cannot change."
+url: "{{orgUrl}}/pipeline-stages/{{newStageOfOrg}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"name": "Applied"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 25000

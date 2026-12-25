@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Own interview only; the job of that interview."
+url: "{{orgUrl}}/dashboard"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{interviewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('one job, one interview', () => pm.expect([d.openJobs, d.upcomingInterviews.length]).to.eql([1, 1]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 23000

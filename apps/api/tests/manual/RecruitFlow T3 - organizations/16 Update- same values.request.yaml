@@ -1,0 +1,19 @@
+$kind: http-request
+name: "16 Update: same values"
+description: "Same as stored: 200, no audit row, updated_at unchanged (U-3). Check audit_logs in pgAdmin if you wish."
+url: "{{baseUrl}}/orgs/t3-acme"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"name": "T3 Acme", "timezone": "Asia/Ho_Chi_Minh"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('unchanged', () => pm.expect(pm.response.json().data.name).to.eql('T3 Acme'));
+    language: text/javascript
+order: 16000

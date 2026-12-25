@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Viewer has no candidate.create."
+url: "{{orgUrl}}/candidates"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{viewerToken}}
+body:
+  type: text
+  content: '{"fullName": "No"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 4000

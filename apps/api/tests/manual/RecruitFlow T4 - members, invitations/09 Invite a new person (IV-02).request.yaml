@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Uses the last seat of Starter (5). The email is written to DEV_MAIL_DIR."
+url: "{{orgUrl}}/invitations"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: '{"email": "t4.new@example.com", "role": "recruiter"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      pm.test('no token returned', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('token'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 9000

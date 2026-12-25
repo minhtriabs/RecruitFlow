@@ -1,0 +1,23 @@
+$kind: http-request
+description: "The type comes from the bytes, not from the client (T6-7)."
+url: "{{orgUrl}}/candidates/{{lanId}}/files"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: formdata
+  content:
+    - key: file
+      type: file
+      src: "t6-files/cv-sample.docx"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      const d = pm.response.json().data;
+      pm.test('a DOCX', () => pm.expect(d.mimeType).to.eql('application/vnd.openxmlformats-officedocument.wordprocessingml.document'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 17000

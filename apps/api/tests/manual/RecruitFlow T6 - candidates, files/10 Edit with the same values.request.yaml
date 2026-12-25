@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Nothing changes: 200, version stays 2, no audit (U-3)."
+url: "{{orgUrl}}/candidates/{{newCandidateId}}"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 2, "phone": "0909 222 333"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('version still 2', () => pm.expect(d.version).to.eql(2));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 10000

@@ -1,0 +1,2 @@
+$kind: collection
+description: "Manual checks of task T6 (CD-01..CD-06, CF-01..CF-04). Run db:seed, load t6-test-data.sql, select the environment \"RecruitFlow T6 local\", run in order. Upload requests use files in tests/manual/t6-files. Run t6-cleanup.sql afterwards."

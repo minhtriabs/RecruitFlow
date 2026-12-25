@@ -1,0 +1,17 @@
+$kind: http-request
+description: "status=archived (T6-11)."
+url: "{{orgUrl}}/candidates?status=archived"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{viewerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('only the archived one', () => pm.expect(d.map((c) => c.fullName)).to.eql(['T6 Old']));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 2000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: "CF-01 reads multipart only: 400 (T6-8)."
+url: "{{orgUrl}}/candidates/{{lanId}}/files"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"file": "cv.pdf"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 400', () => pm.response.to.have.status(400));
+      pm.test('MALFORMED_REQUEST', () => pm.expect(pm.response.json().error.code).to.eql('MALFORMED_REQUEST'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 19000

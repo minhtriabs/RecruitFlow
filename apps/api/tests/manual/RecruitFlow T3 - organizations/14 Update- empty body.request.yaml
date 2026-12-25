@@ -1,0 +1,19 @@
+$kind: http-request
+name: "14 Update: empty body"
+description: Nothing to change (U-1).
+url: "{{baseUrl}}/orgs/t3-acme"
+method: PATCH
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+body:
+  type: text
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 422', () => pm.response.to.have.status(422));
+      pm.test('field request = REQUIRED', () => pm.expect(pm.response.json().error.fields['request']).to.eql('REQUIRED'));
+    language: text/javascript
+order: 14000

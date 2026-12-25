@@ -1,0 +1,21 @@
+$kind: http-request
+description: "No application: archived, version 3."
+url: "{{orgUrl}}/candidates/{{newCandidateId}}/archive"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+  Cookie: __Host-recruitflow_session={{recruiterToken}}
+body:
+  type: text
+  content: '{"version": 2}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('archived', () => pm.expect([d.status, d.version]).to.eql(['archived', 3]));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 13000

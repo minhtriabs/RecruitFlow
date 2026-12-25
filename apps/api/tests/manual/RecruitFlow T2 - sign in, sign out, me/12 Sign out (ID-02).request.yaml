@@ -1,0 +1,14 @@
+$kind: http-request
+description: 204 and a cleared cookie.
+url: "{{baseUrl}}/auth/sign-out"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{sessionToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 204', () => pm.response.to.have.status(204));
+      pm.test('cookie cleared', () => { const c = pm.response.headers.all().filter((h) => h.key.toLowerCase() === 'set-cookie').map((h) => h.value).join('; '); pm.expect(c).to.include('__Host-recruitflow_session=;'); });
+    language: text/javascript
+order: 13000

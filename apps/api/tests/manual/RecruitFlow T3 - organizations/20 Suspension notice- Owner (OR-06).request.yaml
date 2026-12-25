@@ -1,0 +1,14 @@
+$kind: http-request
+name: "20 Suspension notice: Owner (OR-06)"
+description: Works while suspended; includes SUPPORT_CONTACT.
+url: "{{baseUrl}}/orgs/t3-beta/suspension"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('notice', () => { const d = pm.response.json().data; pm.expect(d.reasonCode).to.eql('policy_violation'); pm.expect(d.message).to.be.a('string'); pm.expect(d.supportContact).to.be.a('string').and.not.empty; });
+    language: text/javascript
+order: 20000

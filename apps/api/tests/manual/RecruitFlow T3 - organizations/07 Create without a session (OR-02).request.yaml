@@ -1,0 +1,19 @@
+$kind: http-request
+description: OR-02 needs a signed-in user.
+url: "{{baseUrl}}/organizations"
+method: POST
+headers:
+  Origin: "{{origin}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name": "T3 Second", "slug": "t3-second", "timezone": "Asia/Tokyo"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 401', () => pm.response.to.have.status(401));
+      pm.test('code UNAUTHENTICATED', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 7000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Active and suspended members."
+url: "{{orgUrl}}/members"
+method: GET
+headers:
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('four members', () => pm.expect(pm.response.json().data.length).to.eql(4));
+      const r = pm.response.json().data.find((m) => m.email === 't4.recruiter@example.com');
+      if (r) pm.environment.set('recruiterId', r.membershipId);
+      const a = pm.response.json().data.find((m) => m.email === 't4.admin@example.com');
+      if (a) pm.environment.set('adminId', a.membershipId);
+      const o = pm.response.json().data.find((m) => m.email === 't4.owner@example.com');
+      if (o) pm.environment.set('ownerId', o.membershipId);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 1000

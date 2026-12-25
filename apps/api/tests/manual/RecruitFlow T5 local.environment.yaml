@@ -1,0 +1,34 @@
+name: RecruitFlow T5 local
+values:
+  - key: baseUrl
+    value: 'http://localhost:3001/api/v1'
+  - key: orgUrl
+    value: 'http://localhost:3001/api/v1/orgs/t5-acme'
+  - key: origin
+    value: 'http://localhost:5173'
+  - key: ownerToken
+    value: T5-owner-manual-session-token-xxxxxxxxxxxxx
+  - key: recruiterToken
+    value: T5-recruiter-manual-session-token-xxxxxxxxx
+  - key: managerToken
+    value: T5-manager-manual-session-token-xxxxxxxxxxx
+  - key: viewerToken
+    value: T5-viewer-manual-session-token-xxxxxxxxxxxx
+  - key: managerId
+    value: ''
+  - key: recruiterId
+    value: ''
+  - key: pausedJobId
+    value: ''
+  - key: newJobId
+    value: ''
+  - key: draftJobId
+    value: ''
+  - key: newStageOfOrg
+    value: ''
+  - key: interviewStageId
+    value: ''
+  - key: addedStageId
+    value: ''
+  - key: reversedMiddle
+    value: ''

@@ -1,0 +1,15 @@
+$kind: http-request
+description: "404."
+url: "{{orgUrl}}/candidates/{{lanId}}/files/{{fileId}}/download"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 24000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: "One open job; active applications per stage; the next interview. Reads the stage IDs."
+url: "{{orgUrl}}/dashboard"
+method: GET
+headers:
+  Origin: "{{origin}}"
+  Cookie: __Host-recruitflow_session={{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const d = pm.response.json().data;
+      pm.test('one open job, one upcoming interview', () => pm.expect([d.openJobs, d.upcomingInterviews.length]).to.eql([1, 1]));
+      pm.test('Interview has 1', () => pm.expect(d.activeByStage.find((x) => x.stage.name === 'Interview').count).to.eql(1));
+      pm.environment.set('screeningId', d.activeByStage.find((x) => x.stage.name === 'Screening').stage.id);
+      pm.environment.set('offerId', d.activeByStage.find((x) => x.stage.name === 'Offer').stage.id);
+    language: text/javascript
+settings:
+  disableCookies: true
+order: 2000

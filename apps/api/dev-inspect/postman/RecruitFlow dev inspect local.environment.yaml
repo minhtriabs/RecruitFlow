@@ -1,0 +1,12 @@
+name: RecruitFlow dev inspect local
+values:
+  - key: inspectUrl
+    value: 'http://127.0.0.1:3002/dev'
+  - key: slug
+    value: ''
+  - key: email
+    value: ''
+  - key: action
+    value: ''
+  - key: limit
+    value: '100'

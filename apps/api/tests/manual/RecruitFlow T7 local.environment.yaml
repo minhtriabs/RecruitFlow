@@ -1,0 +1,30 @@
+name: RecruitFlow T7 local
+values:
+  - key: orgUrl
+    value: "http://localhost:3001/api/v1/orgs/t7-acme"
+  - key: origin
+    value: "http://localhost:5173"
+  - key: ownerToken
+    value: "T7-owner-manual-session-token-xxxxxxxxxxxxx"
+  - key: recruiterToken
+    value: "T7-recruiter-manual-session-token-xxxxxxxxx"
+  - key: managerToken
+    value: "T7-manager-manual-session-token-xxxxxxxxxxx"
+  - key: interviewerToken
+    value: "T7-interviewer-manual-session-token-xxxxxxx"
+  - key: viewerToken
+    value: "T7-viewer-manual-session-token-xxxxxxxxxxxx"
+  - key: jobId
+    value: ''
+  - key: minhAppId
+    value: ''
+  - key: hoaAppId
+    value: ''
+  - key: lanId
+    value: ''
+  - key: lanAppId
+    value: ''
+  - key: screeningId
+    value: ''
+  - key: offerId
+    value: ''
